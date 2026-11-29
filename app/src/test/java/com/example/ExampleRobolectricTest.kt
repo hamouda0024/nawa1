@@ -39,7 +39,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+// Robolectric 4.16 requires JDK 21 to emulate SDK 36; the CI uses JDK 17, so run on SDK 35.
+@Config(sdk = [35])
 class ExampleRobolectricTest {
 
     @get:Rule
