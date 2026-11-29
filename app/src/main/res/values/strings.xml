@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">NQ-Agent</string>
+    <string name="cd_send_command">Send command</string>
+    <string name="cd_attach_file">Attach document</string>
+    <string name="cd_explain_result">Explain why this skill was selected</string>
+    <string name="cd_internet_toggle">Toggle opt-in internet access</string>
+    <string name="cd_model_status">Model memory status</string>
+    <string name="cd_copy_output">Copy output</string>
+</resources>

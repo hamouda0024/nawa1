@@ -1,0 +1,6 @@
+{
+  "name": "NQ-Agent",
+  "description": "On-device Arabic (MSA & Algerian Darija) and English neuro-symbolic skill agent with local SQLite memory, automation rules, document retrieval, audit rollback, and strict privacy governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
