@@ -28,7 +28,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Never commit 
 
 ## Downloading the APK from GitHub Actions
 
-The workflow `.github/workflows/android-build.yml` runs on every push to a `feature/*` branch and on every pull request. It installs JDK 17 and the Android SDK, runs the unit tests, builds the debug APK, and uploads it as a build artifact named `nq-agent-debug-apk`.
+The workflow `.github/workflows/android-build.yml` runs on every push to a `feature/*` branch, on every pull request, on every `v*` tag, and manually. It installs JDK 17 and the Android SDK, runs the unit tests, builds the debug APK, uploads it as a build artifact named `nq-agent-debug-apk`, and — for tag builds — attaches it to a GitHub Release.
 
 1. Open the **Actions** tab of the repository: <https://github.com/hamouda0024/nawa1/actions>.
 2. Pick the workflow run for your branch or pull request (the newest green ✓ run is the one you want).
@@ -37,6 +37,28 @@ The workflow `.github/workflows/android-build.yml` runs on every push to a `feat
 5. Unzip it — inside is `app-debug.apk`. That is the installable file.
 
 Artifacts expire after 90 days (GitHub's default) and are only kept for successful runs; if a run failed, the artifact will not exist.
+
+### Running the build manually
+
+Use this when you have not pushed anything and still want a fresh APK. It requires the workflow to exist on the default branch (`main`); GitHub only reads the manual-run definition from there.
+
+1. Open <https://github.com/hamouda0024/nawa1/actions> and pick **Android Build** in the left sidebar.
+2. Click **Run workflow** (top right), choose the branch or tag to build from in the dropdown, and confirm with **Run workflow**.
+3. Wait for the green ✓ on the new run, then download `nq-agent-debug-apk` from its **Artifacts** section, exactly as above.
+
+Without the button (for example before the workflow reaches `main`), you can re-run any previous build with **Re-run all jobs** on its run page.
+
+## Releasing an APK as a GitHub Release
+
+Pushing a tag that starts with `v` builds the APK and attaches `app-debug.apk` to a GitHub Release for that tag, so it can be downloaded from the repository's **Releases** page instead of the Actions tab:
+
+```bash
+# from the branch or commit you want to release
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow then creates (or updates) the release for `v1.0.0`, generates the release notes, and uploads the APK — no manual upload needed. The release page is at <https://github.com/hamouda0024/nawa1/releases>. Downloading release assets without signing in requires the repository to be **public**; on a private repository, visitors must sign in to GitHub. Tag builds still require the usual debug keystore generated inside CI, so no signing secrets are stored in the repository.
 
 ## Installing the APK on an Android phone
 
